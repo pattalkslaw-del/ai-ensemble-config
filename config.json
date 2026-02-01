@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "configVersion": "1.0.0",
+    "minExtensionVersion": "0.1.0",
+    "ttl": 3600,
+    "killSwitch": false,
+    "announcement": "Welcome to the Ensemble. v1.0 is live."
+  },
+  "platforms": {
+    "gemini": {
+      "enabled": true,
+      "selectors": {
+        "messageContainer": [
+          "message-content",
+          "[id^='model-response-message-content']",
+          "[id^='message-content-id']",
+          ".model-response-text"
+        ],
+        "inputField": [
+          "[contenteditable='true']",
+          ".ql-editor",
+          "textarea"
+        ],
+        "sendButton": [
+          "button[aria-label*='Send']",
+          "button.send-button"
+        ]
+      },
+      "behavior": {
+        "debounceMs": 1500,
+        "mutationObserverConfig": {
+          "childList": true,
+          "subtree": true,
+          "characterData": true
+        }
+      }
+    },
+    "claude": {
+      "enabled": true,
+      "selectors": {
+        "messageContainer": [
+          "[data-testid*='message']",
+          ".font-claude-message",
+          "div[class*='font-user-message'] + div",
+          "[class*='Message']"
+        ],
+        "inputField": [
+          "[contenteditable='true']",
+          "fieldset [contenteditable='true']",
+          "textarea"
+        ]
+      },
+      "behavior": {
+        "debounceMs": 1500
+      }
+    },
+    "chatgpt": {
+      "enabled": true,
+      "selectors": {
+        "messageContainer": [
+          "[data-message-author-role='assistant']",
+          ".markdown"
+        ],
+        "inputField": [
+          "#prompt-textarea",
+          "[contenteditable='true']",
+          "textarea"
+        ]
+      },
+      "behavior": {
+        "debounceMs": 0
+      }
+    }
+  }
+}
