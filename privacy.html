@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - AI Ensemble Chrome Extension</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: #0a0a0f;
+      color: #e0e0e0;
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #0d1117 0%, #1a1a2e 100%);
+      border-bottom: 2px solid #00ff88;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    header h1 { font-size: 28px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    header p { color: #00ff88; font-size: 14px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+    .container { max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; }
+    .updated { color: #888; font-size: 13px; margin-bottom: 32px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    h2 { font-size: 20px; font-weight: 700; color: #00ff88; margin: 36px 0 16px; }
+    h3 { font-size: 16px; font-weight: 600; color: #fff; margin: 24px 0 12px; }
+    p { margin-bottom: 14px; }
+    strong { color: #fff; }
+    code { background: rgba(0,255,136,0.08); border: 1px solid rgba(0,255,136,0.2); border-radius: 4px; padding: 2px 6px; font-size: 13px; color: #00ff88; font-family: 'SF Mono', 'Fira Code', monospace; }
+    ul { margin: 0 0 14px 24px; }
+    li { margin-bottom: 6px; }
+    a { color: #00ff88; text-decoration: none; border-bottom: 1px solid rgba(0,255,136,0.3); }
+    a:hover { border-bottom-color: #00ff88; }
+    .callout { background: rgba(0,255,136,0.06); border-left: 3px solid #00ff88; padding: 16px 20px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+    .no-list { list-style: none; margin-left: 0; }
+    .no-list li::before { content: '\2717  '; color: #ff4444; font-weight: bold; }
+    footer { text-align: center; padding: 32px 20px; border-top: 1px solid rgba(255,255,255,0.1); color: #666; font-size: 12px; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>AI Ensemble — Privacy Policy</h1>
+  <p>Chrome Extension</p>
+</header>
+<div class="container">
+  <p class="updated">Last Updated: February 8, 2026</p>
+
+  <h2>Overview</h2>
+  <p>AI Ensemble ("the Extension") is developed and maintained by Nolan Law Firm. This Privacy Policy explains how the Extension handles your data when you use it to coordinate conversations across Claude.ai, ChatGPT, and Google Gemini.</p>
+
+  <h2>Data Collection and Usage</h2>
+
+  <h3>What Data We Access</h3>
+  <p>The Extension accesses the following data to provide its core functionality:</p>
+  <ul>
+    <li><strong>AI Response Text</strong> — The Extension reads text responses from Claude, ChatGPT, and Gemini as they appear on screen</li>
+    <li><strong>Input Field Content</strong> — The Extension reads the current content of input fields to safely append new content without overwriting user drafts</li>
+    <li><strong>DOM Elements</strong> — The Extension monitors page structure to identify AI responses and input fields</li>
+  </ul>
+
+  <h3>What Data We Store Locally</h3>
+  <p>The Extension stores the following data in your browser's local storage (<code>chrome.storage.local</code>):</p>
+  <ul>
+    <li><strong>User Preferences</strong> — Your settings for extension behavior</li>
+    <li><strong>Temporary Conversation Routing</strong> — Recent message routing data to prevent duplicate forwards</li>
+    <li><strong>Remote Config Cache</strong> — A cached copy of the remote configuration file (TTL: 6 hours)</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Important:</strong> All stored data remains LOCAL to your browser. It is never transmitted to external servers except for the remote configuration fetch described below.
+  </div>
+
+  <h3>What Data We Transmit</h3>
+  <p>The Extension makes only <strong>one</strong> external network request:</p>
+  <ul>
+    <li><strong>Remote Configuration Fetch</strong> — Every 6 hours, the Extension fetches a configuration file from GitHub Pages to keep selector logic up-to-date as AI platforms change their interfaces.</li>
+    <li>This request contains <strong>no user data</strong>, no conversation content, and no identifying information</li>
+    <li>The configuration file contains only CSS selectors and timing parameters</li>
+  </ul>
+
+  <h3>What Data We Do NOT Collect</h3>
+  <ul class="no-list">
+    <li>Store your conversations on external servers</li>
+    <li>Transmit conversation content to any third party</li>
+    <li>Track your usage patterns or analytics</li>
+    <li>Collect personal identifying information</li>
+    <li>Use cookies or tracking pixels</li>
+    <li>Share data with advertisers or data brokers</li>
+    <li>Require account creation or login</li>
+  </ul>
+
+  <h2>Third-Party Services</h2>
+
+  <h3>AI Platforms</h3>
+  <p>The Extension operates on three AI platforms: Claude.ai (Anthropic), ChatGPT (OpenAI), and Gemini (Google). The Extension does not modify, intercept, or transmit your conversations with these platforms beyond the local browser routing described above.</p>
+  <p>Your conversations with these AI services are governed by their respective privacy policies:</p>
+  <ul>
+    <li><a href="https://www.anthropic.com/privacy">Anthropic Privacy Policy</a></li>
+    <li><a href="https://openai.com/privacy">OpenAI Privacy Policy</a></li>
+    <li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
+  </ul>
+
+  <h3>GitHub Pages (Remote Configuration)</h3>
+  <p>The Extension fetches configuration updates from GitHub Pages. This request contains no user data, is made every 6 hours (cached with TTL), and can be disabled by using a local configuration file instead.</p>
+
+  <h2>Data Security</h2>
+  <ul>
+    <li>All conversation routing happens locally in your browser</li>
+    <li>Local storage is encrypted by Chrome's standard storage encryption</li>
+    <li>No external servers have access to your conversation content</li>
+    <li>The Extension uses Manifest V3 security standards</li>
+  </ul>
+
+  <h2>Data Retention</h2>
+  <ul>
+    <li><strong>Local Storage</strong> — Data persists until you uninstall the Extension or clear browser data</li>
+    <li><strong>Remote Config Cache</strong> — Refreshed every 6 hours, stored locally only</li>
+    <li><strong>Conversation Routing Data</strong> — Automatically pruned to prevent memory bloat</li>
+  </ul>
+
+  <h2>Your Rights and Choices</h2>
+  <ul>
+    <li><strong>Disable the Extension</strong> — Deactivate routing at any time via the extension popup</li>
+    <li><strong>Clear Local Data</strong> — Uninstall the Extension to remove all local storage</li>
+    <li><strong>View Source Code</strong> — The Extension's code is available for inspection upon request</li>
+    <li><strong>Control Permissions</strong> — Revoke extension permissions at <code>chrome://extensions</code></li>
+  </ul>
+
+  <h2>Children's Privacy</h2>
+  <p>The Extension is not directed at children under 13. We do not knowingly collect data from children.</p>
+
+  <h2>Changes to This Policy</h2>
+  <p>We may update this Privacy Policy as the Extension evolves. Changes will be posted with a new "Last Updated" date. Continued use of the Extension after changes constitutes acceptance.</p>
+
+  <h2>Legal Compliance</h2>
+  <p>This Extension complies with Chrome Web Store Developer Program Policies, Google API Services User Data Policy, Manifest V3 security requirements, and Limited Use requirements for extensions that read page content.</p>
+
+  <h2>Chrome Web Store Disclosures</h2>
+
+  <h3>Host Permissions Justification</h3>
+  <ul>
+    <li><code>https://claude.ai/*</code> — Required to read Claude responses and populate input fields</li>
+    <li><code>https://chatgpt.com/*</code> — Required to read ChatGPT responses and populate input fields</li>
+    <li><code>https://gemini.google.com/*</code> — Required to read Gemini responses and populate input fields</li>
+    <li><code>https://pattalkslaw-del.github.io/*</code> — Required to fetch remote configuration updates</li>
+  </ul>
+
+  <h3>Chrome Storage Usage</h3>
+  <p>The Extension uses <code>chrome.storage.local</code> to store user preferences (&lt;1KB), temporary routing cache (&lt;10KB), and remote config cache (&lt;5KB). Total storage footprint: less than 20KB.</p>
+
+  <h3>No Remote Code Execution</h3>
+  <div class="callout">
+    The Extension does <strong>not</strong> execute remotely hosted code, use <code>eval()</code> or equivalent functions, or inject third-party scripts. The remote configuration file contains only JSON data (CSS selectors and numeric parameters), not executable code.
+  </div>
+
+  <h2>Contact Information</h2>
+  <p>For privacy questions or concerns:</p>
+  <ul>
+    <li><strong>Developer:</strong> Nolan Law Firm</li>
+    <li><strong>Website:</strong> <a href="https://nemolegal.com">nemolegal.com</a></li>
+  </ul>
+</div>
+<footer>&copy; 2026 Nolan Law Firm. AI Ensemble Chrome Extension.</footer>
+</body>
+</html>
