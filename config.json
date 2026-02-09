@@ -1,75 +1,30 @@
 {
-  "meta": {
-    "configVersion": "1.0.0",
-    "minExtensionVersion": "0.1.0",
-    "ttl": 3600,
-    "killSwitch": false,
-    "announcement": "Welcome to the Ensemble. v1.0 is live."
-  },
+  "configVersion": 1,
+  "minExtensionVersion": "1.6.0",
+  "killSwitch": false,
+  "ttlSeconds": 21600,
+  "debounceMs": 2200,
   "platforms": {
-    "gemini": {
+    "chatgpt": {
       "enabled": true,
-      "selectors": {
-        "messageContainer": [
-          "message-content",
-          "[id^='model-response-message-content']",
-          "[id^='message-content-id']",
-          ".model-response-text"
-        ],
-        "inputField": [
-          "[contenteditable='true']",
-          ".ql-editor",
-          "textarea"
-        ],
-        "sendButton": [
-          "button[aria-label*='Send']",
-          "button.send-button"
-        ]
-      },
-      "behavior": {
-        "debounceMs": 1500,
-        "mutationObserverConfig": {
-          "childList": true,
-          "subtree": true,
-          "characterData": true
-        }
-      }
+      "killSwitch": false,
+      "latestAssistantSelector": "[data-message-author-role=\"assistant\"]",
+      "assistantTextSelector": ".markdown, [class*=\"markdown\"]",
+      "generatingSelector": "button[aria-label*=\"Stop\"], button:has(svg[aria-label*=\"Stop\"])"
     },
     "claude": {
       "enabled": true,
-      "selectors": {
-        "messageContainer": [
-          "[data-testid*='message']",
-          ".font-claude-message",
-          "div[class*='font-user-message'] + div",
-          "[class*='Message']"
-        ],
-        "inputField": [
-          "[contenteditable='true']",
-          "fieldset [contenteditable='true']",
-          "textarea"
-        ]
-      },
-      "behavior": {
-        "debounceMs": 1500
-      }
+      "killSwitch": false,
+      "latestAssistantSelector": "[data-is-streaming]",
+      "assistantTextSelector": null,
+      "generatingSelector": "button:has(svg[aria-label*=\"Stop\"]), [data-is-streaming=\"true\"]"
     },
-    "chatgpt": {
+    "gemini": {
       "enabled": true,
-      "selectors": {
-        "messageContainer": [
-          "[data-message-author-role='assistant']",
-          ".markdown"
-        ],
-        "inputField": [
-          "#prompt-textarea",
-          "[contenteditable='true']",
-          "textarea"
-        ]
-      },
-      "behavior": {
-        "debounceMs": 0
-      }
+      "killSwitch": false,
+      "latestAssistantSelector": "[id^=\"model-response-message-content\"], message-content, [id^=\"message-content-id\"]",
+      "assistantTextSelector": null,
+      "generatingSelector": "button[aria-label*=\"Stop\"], [data-test-id*=\"stop\"], [data-testid*=\"stop\"]"
     }
   }
 }
